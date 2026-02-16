@@ -1,0 +1,384 @@
+{{ define "sidebar-menu" }}
+<!-- Dashboard Menu Item -->
+<a href="/dashboard" class="flex items-center px-4 py-2 text-sm font-medium rounded-lg bg-primary-100 dark:bg-primary-900 text-primary-700 dark:text-primary-300">
+    <i data-lucide="layout-dashboard" class="w-5 h-5 mr-3"></i>
+    Dashboard
+</a>
+
+<!-- Users Menu Item -->
+<a href="/plugins/users" class="flex items-center px-4 py-2 text-sm font-medium rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">
+    <i data-lucide="users" class="w-5 h-5 mr-3"></i>
+    Users
+</a>
+
+<!-- Settings Menu Item -->
+<a href="/plugins/settings/general" class="flex items-center px-4 py-2 text-sm font-medium rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">
+    <i data-lucide="settings" class="w-5 h-5 mr-3"></i>
+    Settings
+</a>
+{{ end }}
+
+{{ define "content" }}
+<div x-data="dashboard()" x-init="init()">
+    <!-- Stats Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8"
+         hx-get="/plugins/dashboard/stats"
+         hx-trigger="load, every 30s"
+         hx-swap="innerHTML">
+        <!-- Loading State -->
+        <template x-if="loading">
+            <div class="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-sm animate-pulse">
+                <div class="h-4 bg-gray-200 dark:bg-gray-700 rounded w-1/2 mb-4"></div>
+                <div class="h-8 bg-gray-200 dark:bg-gray-700 rounded w-1/3"></div>
+            </div>
+        </template>
+    </div>
+    
+    <!-- Main Content Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <!-- Charts Section -->
+        <div class="lg:col-span-2 space-y-8">
+            <!-- User Growth Chart -->
+            <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm">
+                <div class="p-6 border-b border-gray-200 dark:border-gray-700">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-lg font-semibold text-gray-900 dark:text-white">User Growth</h3>
+                        <select x-model="timeRange" @change="updateCharts()" class="text-sm border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-700 dark:text-white">
+                            <option value="7d">Last 7 days</option>
+                            <option value="30d">Last 30 days</option>
+                            <option value="90d">Last 90 days</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <canvas id="userGrowthChart" height="300"></canvas>
+                </div>
+            </div>
+            
+            <!-- Revenue Chart -->
+            <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm">
+                <div class="p-6 border-b border-gray-200 dark:border-gray-700">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-lg font-semibold text-gray-900 dark:text-white">Revenue Overview</h3>
+                        <div class="flex items-center space-x-2">
+                            <span class="text-sm text-green-600 dark:text-green-400 flex items-center">
+                                <i data-lucide="trending-up" class="w-4 h-4 mr-1"></i>
+                                +12.5%
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <canvas id="revenueChart" height="300"></canvas>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Sidebar Section -->
+        <div class="space-y-8">
+            <!-- Quick Actions -->
+            <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-6">
+                <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-4">Quick Actions</h3>
+                <div class="space-y-3">
+                    <button @click="openInviteModal()" class="w-full flex items-center px-4 py-3 rounded-lg bg-primary-50 dark:bg-primary-900/30 text-primary-700 dark:text-primary-300 hover:bg-primary-100 dark:hover:bg-primary-900/50 transition-colors">
+                        <i data-lucide="user-plus" class="w-5 h-5 mr-3"></i>
+                        Invite User
+                    </button>
+                    <button @click="openNewProjectModal()" class="w-full flex items-center px-4 py-3 rounded-lg bg-gray-50 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors">
+                        <i data-lucide="folder-plus" class="w-5 h-5 mr-3"></i>
+                        New Project
+                    </button>
+                    <button @click="generateReport()" class="w-full flex items-center px-4 py-3 rounded-lg bg-gray-50 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors">
+                        <i data-lucide="file-text" class="w-5 h-5 mr-3"></i>
+                        Generate Report
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Recent Activity -->
+            <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm"
+                 hx-get="/plugins/dashboard/activity"
+                 hx-trigger="load, every 60s"
+                 hx-swap="innerHTML">
+                <div class="p-6 border-b border-gray-200 dark:border-gray-700">
+                    <h3 class="text-lg font-semibold text-gray-900 dark:text-white">Recent Activity</h3>
+                </div>
+                <div class="p-4">
+                    <!-- Activity items will be loaded here -->
+                    <div class="animate-pulse space-y-4">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-8 h-8 bg-gray-200 dark:bg-gray-700 rounded-full"></div>
+                            <div class="flex-1 space-y-2">
+                                <div class="h-3 bg-gray-200 dark:bg-gray-700 rounded w-3/4"></div>
+                                <div class="h-2 bg-gray-200 dark:bg-gray-700 rounded w-1/2"></div>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <div class="w-8 h-8 bg-gray-200 dark:bg-gray-700 rounded-full"></div>
+                            <div class="flex-1 space-y-2">
+                                <div class="h-3 bg-gray-200 dark:bg-gray-700 rounded w-3/4"></div>
+                                <div class="h-2 bg-gray-200 dark:bg-gray-700 rounded w-1/2"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- System Status -->
+            <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-6">
+                <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-4">System Status</h3>
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center">
+                            <div class="w-2 h-2 bg-green-500 rounded-full mr-2"></div>
+                            <span class="text-sm text-gray-600 dark:text-gray-400">API</span>
+                        </div>
+                        <span class="text-sm text-green-600 dark:text-green-400">Operational</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center">
+                            <div class="w-2 h-2 bg-green-500 rounded-full mr-2"></div>
+                            <span class="text-sm text-gray-600 dark:text-gray-400">Database</span>
+                        </div>
+                        <span class="text-sm text-green-600 dark:text-green-400">Operational</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center">
+                            <div class="w-2 h-2 bg-green-500 rounded-full mr-2"></div>
+                            <span class="text-sm text-gray-600 dark:text-gray-400">Auth</span>
+                        </div>
+                        <span class="text-sm text-green-600 dark:text-green-400">Operational</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Invite User Modal -->
+    <div x-show="showInviteModal" 
+         x-cloak
+         class="fixed inset-0 z-50 overflow-y-auto"
+         @keydown.escape.window="showInviteModal = false">
+        <div class="flex items-center justify-center min-h-screen px-4">
+            <div x-show="showInviteModal"
+                 x-transition:enter="transition-opacity"
+                 x-transition:enter-start="opacity-0"
+                 x-transition:enter-end="opacity-100"
+                 x-transition:leave="transition-opacity"
+                 x-transition:leave-start="opacity-100"
+                 x-transition:leave-end="opacity-0"
+                 @click="showInviteModal = false"
+                 class="fixed inset-0 bg-black/50"></div>
+            
+            <div x-show="showInviteModal"
+                 x-transition:enter="transition-transform"
+                 x-transition:enter-start="scale-95 opacity-0"
+                 x-transition:enter-end="scale-100 opacity-100"
+                 x-transition:leave="transition-transform"
+                 x-transition:leave-start="scale-100 opacity-100"
+                 x-transition:leave-end="scale-95 opacity-0"
+                 class="relative bg-white dark:bg-gray-800 rounded-xl shadow-xl max-w-md w-full p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-semibold text-gray-900 dark:text-white">Invite User</h3>
+                    <button @click="showInviteModal = false" class="text-gray-400 hover:text-gray-500">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+                
+                <form hx-post="/plugins/users/invite" hx-swap="none" @htmx:after-request="handleInviteResponse($event)">
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">Email</label>
+                            <input type="email" name="email" required
+                                   class="mt-1 block w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white focus:ring-primary-500 focus:border-primary-500">
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">First Name</label>
+                                <input type="text" name="first_name" required
+                                       class="mt-1 block w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white focus:ring-primary-500 focus:border-primary-500">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">Last Name</label>
+                                <input type="text" name="last_name" required
+                                       class="mt-1 block w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white focus:ring-primary-500 focus:border-primary-500">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">Role</label>
+                            <select name="role" class="mt-1 block w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white focus:ring-primary-500 focus:border-primary-500">
+                                <option value="user">User</option>
+                                <option value="admin">Admin</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6 flex justify-end space-x-3">
+                        <button type="button" @click="showInviteModal = false"
+                                class="px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors">
+                            Cancel
+                        </button>
+                        <button type="submit"
+                                class="px-4 py-2 text-sm font-medium text-white bg-primary-600 hover:bg-primary-700 rounded-lg transition-colors">
+                            Send Invite
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+function dashboard() {
+    return {
+        loading: true,
+        timeRange: '7d',
+        showInviteModal: false,
+        userGrowthChart: null,
+        revenueChart: null,
+        
+        init() {
+            this.initCharts();
+            this.loading = false;
+        },
+        
+        initCharts() {
+            // User Growth Chart
+            const userCtx = document.getElementById('userGrowthChart').getContext('2d');
+            this.userGrowthChart = new Chart(userCtx, {
+                type: 'line',
+                data: {
+                    labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                    datasets: [{
+                        label: 'New Users',
+                        data: [12, 19, 15, 25, 22, 30, 28],
+                        borderColor: '#3b82f6',
+                        backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                        fill: true,
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                color: 'rgba(0, 0, 0, 0.05)'
+                            }
+                        },
+                        x: {
+                            grid: {
+                                display: false
+                            }
+                        }
+                    }
+                }
+            });
+            
+            // Revenue Chart
+            const revenueCtx = document.getElementById('revenueChart').getContext('2d');
+            this.revenueChart = new Chart(revenueCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                    datasets: [{
+                        label: 'Revenue',
+                        data: [12000, 19000, 15000, 25000, 22000, 30000],
+                        backgroundColor: '#3b82f6',
+                        borderRadius: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                color: 'rgba(0, 0, 0, 0.05)'
+                            },
+                            ticks: {
+                                callback: function(value) {
+                                    return '$' + value.toLocaleString();
+                                }
+                            }
+                        },
+                        x: {
+                            grid: {
+                                display: false
+                            }
+                        }
+                    }
+                }
+            });
+        },
+        
+        updateCharts() {
+            // In production, fetch new data based on timeRange
+            this.userGrowthChart.update();
+            this.revenueChart.update();
+        },
+        
+        openInviteModal() {
+            this.showInviteModal = true;
+        },
+        
+        openNewProjectModal() {
+            window.dispatchEvent(new CustomEvent('toast', {
+                detail: {
+                    type: 'info',
+                    message: 'New Project feature coming soon!',
+                    icon: 'info'
+                }
+            }));
+        },
+        
+        generateReport() {
+            window.dispatchEvent(new CustomEvent('toast', {
+                detail: {
+                    type: 'info',
+                    message: 'Generating report...',
+                    icon: 'file-text'
+                }
+            }));
+        },
+        
+        handleInviteResponse(event) {
+            const xhr = event.detail.xhr;
+            if (xhr.status === 200) {
+                this.showInviteModal = false;
+                window.dispatchEvent(new CustomEvent('toast', {
+                    detail: {
+                        type: 'success',
+                        message: 'Invitation sent successfully!',
+                        icon: 'check-circle'
+                    }
+                }));
+            } else {
+                window.dispatchEvent(new CustomEvent('toast', {
+                    detail: {
+                        type: 'error',
+                        message: 'Failed to send invitation',
+                        icon: 'alert-circle'
+                    }
+                }));
+            }
+        }
+    };
+}
+</script>
+{{ end }}

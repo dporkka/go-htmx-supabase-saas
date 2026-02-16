@@ -1,0 +1,166 @@
+{{ define "content" }}
+<div class="min-h-screen bg-gradient-to-br from-primary-600 to-primary-800">
+    <!-- Navigation -->
+    <nav class="bg-white/10 backdrop-blur-md border-b border-white/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center space-x-2">
+                    <div class="w-8 h-8 bg-white rounded-lg flex items-center justify-center">
+                        <i data-lucide="layers" class="w-5 h-5 text-primary-600"></i>
+                    </div>
+                    <span class="text-xl font-bold text-white">SaaS Platform</span>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <a href="/login" class="text-white hover:text-primary-200 font-medium">Sign in</a>
+                    <a href="/login" class="bg-white text-primary-600 px-4 py-2 rounded-lg font-medium hover:bg-primary-50 transition-colors">
+                        Get Started
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-32">
+        <div class="text-center">
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight">
+                Build Your SaaS
+                <span class="block text-primary-200">Faster Than Ever</span>
+            </h1>
+            <p class="mt-6 text-xl text-primary-100 max-w-3xl mx-auto">
+                Enterprise-grade SaaS platform built with Go, Gin, and HTMX. 
+                Features authentication, plugin architecture, and modern UI.
+            </p>
+            <div class="mt-10 flex justify-center gap-4">
+                <a href="/login" class="bg-white text-primary-600 px-8 py-4 rounded-xl font-semibold text-lg hover:bg-primary-50 transition-colors shadow-lg">
+                    Start Free Trial
+                </a>
+                <a href="#features" class="border-2 border-white text-white px-8 py-4 rounded-xl font-semibold text-lg hover:bg-white/10 transition-colors">
+                    Learn More
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Features Section -->
+    <div id="features" class="bg-white dark:bg-gray-900 py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-gray-900 dark:text-white">Powerful Features</h2>
+                <p class="mt-4 text-gray-600 dark:text-gray-400">Everything you need to build and scale your SaaS</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="p-6 bg-gray-50 dark:bg-gray-800 rounded-xl hover:shadow-lg transition-shadow">
+                    <div class="w-12 h-12 bg-primary-100 dark:bg-primary-900 rounded-lg flex items-center justify-center mb-4">
+                        <i data-lucide="shield" class="w-6 h-6 text-primary-600 dark:text-primary-400"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">Secure Authentication</h3>
+                    <p class="text-gray-600 dark:text-gray-400">Built-in authentication with Supabase Auth. Support for OAuth, SSO, and MFA.</p>
+                </div>
+                
+                <!-- Feature 2 -->
+                <div class="p-6 bg-gray-50 dark:bg-gray-800 rounded-xl hover:shadow-lg transition-shadow">
+                    <div class="w-12 h-12 bg-primary-100 dark:bg-primary-900 rounded-lg flex items-center justify-center mb-4">
+                        <i data-lucide="puzzle" class="w-6 h-6 text-primary-600 dark:text-primary-400"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">Plugin Architecture</h3>
+                    <p class="text-gray-600 dark:text-gray-400">Extensible plugin system for easy customization and feature additions.</p>
+                </div>
+                
+                <!-- Feature 3 -->
+                <div class="p-6 bg-gray-50 dark:bg-gray-800 rounded-xl hover:shadow-lg transition-shadow">
+                    <div class="w-12 h-12 bg-primary-100 dark:bg-primary-900 rounded-lg flex items-center justify-center mb-4">
+                        <i data-lucide="zap" class="w-6 h-6 text-primary-600 dark:text-primary-400"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">Lightning Fast</h3>
+                    <p class="text-gray-600 dark:text-gray-400">Built with Go and HTMX for optimal performance and minimal JavaScript.</p>
+                </div>
+                
+                <!-- Feature 4 -->
+                <div class="p-6 bg-gray-50 dark:bg-gray-800 rounded-xl hover:shadow-lg transition-shadow">
+                    <div class="w-12 h-12 bg-primary-100 dark:bg-primary-900 rounded-lg flex items-center justify-center mb-4">
+                        <i data-lucide="database" class="w-6 h-6 text-primary-600 dark:text-primary-400"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">Supabase Integration</h3>
+                    <p class="text-gray-600 dark:text-gray-400">Seamless database and real-time subscriptions with Supabase.</p>
+                </div>
+                
+                <!-- Feature 5 -->
+                <div class="p-6 bg-gray-50 dark:bg-gray-800 rounded-xl hover:shadow-lg transition-shadow">
+                    <div class="w-12 h-12 bg-primary-100 dark:bg-primary-900 rounded-lg flex items-center justify-center mb-4">
+                        <i data-lucide="layout" class="w-6 h-6 text-primary-600 dark:text-primary-400"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">Modern UI</h3>
+                    <p class="text-gray-600 dark:text-gray-400">Beautiful, responsive UI with Tailwind CSS and Alpine.js.</p>
+                </div>
+                
+                <!-- Feature 6 -->
+                <div class="p-6 bg-gray-50 dark:bg-gray-800 rounded-xl hover:shadow-lg transition-shadow">
+                    <div class="w-12 h-12 bg-primary-100 dark:bg-primary-900 rounded-lg flex items-center justify-center mb-4">
+                        <i data-lucide="code" class="w-6 h-6 text-primary-600 dark:text-primary-400"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">Developer Friendly</h3>
+                    <p class="text-gray-600 dark:text-gray-400">Clean code structure, comprehensive documentation, and easy to extend.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Tech Stack Section -->
+    <div class="bg-gray-50 dark:bg-gray-800 py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-gray-900 dark:text-white">Modern Tech Stack</h2>
+                <p class="mt-4 text-gray-600 dark:text-gray-400">Built with the latest technologies</p>
+            </div>
+            
+            <div class="flex flex-wrap justify-center gap-8">
+                <div class="flex items-center space-x-2 px-6 py-3 bg-white dark:bg-gray-700 rounded-lg shadow">
+                    <span class="text-2xl font-bold text-cyan-500">Go</span>
+                </div>
+                <div class="flex items-center space-x-2 px-6 py-3 bg-white dark:bg-gray-700 rounded-lg shadow">
+                    <span class="text-2xl font-bold text-green-500">Gin</span>
+                </div>
+                <div class="flex items-center space-x-2 px-6 py-3 bg-white dark:bg-gray-700 rounded-lg shadow">
+                    <span class="text-2xl font-bold text-emerald-500">Supabase</span>
+                </div>
+                <div class="flex items-center space-x-2 px-6 py-3 bg-white dark:bg-gray-700 rounded-lg shadow">
+                    <span class="text-2xl font-bold text-blue-500">HTMX</span>
+                </div>
+                <div class="flex items-center space-x-2 px-6 py-3 bg-white dark:bg-gray-700 rounded-lg shadow">
+                    <span class="text-2xl font-bold text-cyan-400">Alpine.js</span>
+                </div>
+                <div class="flex items-center space-x-2 px-6 py-3 bg-white dark:bg-gray-700 rounded-lg shadow">
+                    <span class="text-2xl font-bold text-sky-400">Tailwind</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-400 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="flex items-center space-x-2 mb-4 md:mb-0">
+                    <div class="w-8 h-8 bg-primary-600 rounded-lg flex items-center justify-center">
+                        <i data-lucide="layers" class="w-5 h-5 text-white"></i>
+                    </div>
+                    <span class="text-xl font-bold text-white">SaaS Platform</span>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="#" class="hover:text-white transition-colors">Documentation</a>
+                    <a href="#" class="hover:text-white transition-colors">GitHub</a>
+                    <a href="#" class="hover:text-white transition-colors">Support</a>
+                </div>
+            </div>
+            <div class="mt-8 pt-8 border-t border-gray-800 text-center">
+                <p>&copy; 2024 SaaS Platform. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</div>
+{{ end }}
+
+{{ define "sidebar-menu" }}{{ end }}

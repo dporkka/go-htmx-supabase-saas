@@ -1,0 +1,75 @@
+<!-- Total Users -->
+<div class="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-sm">
+    <div class="flex items-center justify-between">
+        <div>
+            <p class="text-sm font-medium text-gray-600 dark:text-gray-400">Total Users</p>
+            <p class="text-2xl font-bold text-gray-900 dark:text-white mt-1">{{ .stats.total_users }}</p>
+        </div>
+        <div class="w-12 h-12 bg-blue-100 dark:bg-blue-900 rounded-lg flex items-center justify-center">
+            <i data-lucide="users" class="w-6 h-6 text-blue-600 dark:text-blue-400"></i>
+        </div>
+    </div>
+    <div class="mt-4 flex items-center text-sm">
+        <span class="text-green-600 dark:text-green-400 flex items-center">
+            <i data-lucide="trending-up" class="w-4 h-4 mr-1"></i>
+            {{ .stats.user_growth }}%
+        </span>
+        <span class="text-gray-500 dark:text-gray-400 ml-2">vs last month</span>
+    </div>
+</div>
+
+<!-- Active Users -->
+<div class="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-sm">
+    <div class="flex items-center justify-between">
+        <div>
+            <p class="text-sm font-medium text-gray-600 dark:text-gray-400">Active Users</p>
+            <p class="text-2xl font-bold text-gray-900 dark:text-white mt-1">{{ .stats.active_users }}</p>
+        </div>
+        <div class="w-12 h-12 bg-green-100 dark:bg-green-900 rounded-lg flex items-center justify-center">
+            <i data-lucide="user-check" class="w-6 h-6 text-green-600 dark:text-green-400"></i>
+        </div>
+    </div>
+    <div class="mt-4 flex items-center text-sm">
+        <span class="text-gray-500 dark:text-gray-400">
+            {{ div (mult .stats.active_users 100) .stats.total_users }}% of total
+        </span>
+    </div>
+</div>
+
+<!-- Revenue -->
+<div class="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-sm">
+    <div class="flex items-center justify-between">
+        <div>
+            <p class="text-sm font-medium text-gray-600 dark:text-gray-400">Monthly Revenue</p>
+            <p class="text-2xl font-bold text-gray-900 dark:text-white mt-1">${{ .stats.revenue_month }}</p>
+        </div>
+        <div class="w-12 h-12 bg-purple-100 dark:bg-purple-900 rounded-lg flex items-center justify-center">
+            <i data-lucide="dollar-sign" class="w-6 h-6 text-purple-600 dark:text-purple-400"></i>
+        </div>
+    </div>
+    <div class="mt-4 flex items-center text-sm">
+        <span class="text-green-600 dark:text-green-400 flex items-center">
+            <i data-lucide="trending-up" class="w-4 h-4 mr-1"></i>
+            {{ .stats.revenue_growth }}%
+        </span>
+        <span class="text-gray-500 dark:text-gray-400 ml-2">vs last month</span>
+    </div>
+</div>
+
+<!-- Sessions -->
+<div class="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-sm">
+    <div class="flex items-center justify-between">
+        <div>
+            <p class="text-sm font-medium text-gray-600 dark:text-gray-400">Today's Sessions</p>
+            <p class="text-2xl font-bold text-gray-900 dark:text-white mt-1">{{ .stats.sessions_today }}</p>
+        </div>
+        <div class="w-12 h-12 bg-orange-100 dark:bg-orange-900 rounded-lg flex items-center justify-center">
+            <i data-lucide="activity" class="w-6 h-6 text-orange-600 dark:text-orange-400"></i>
+        </div>
+    </div>
+    <div class="mt-4 flex items-center text-sm">
+        <span class="text-gray-500 dark:text-gray-400">
+            Avg. {{ .stats.avg_session_time }} per session
+        </span>
+    </div>
+</div>
