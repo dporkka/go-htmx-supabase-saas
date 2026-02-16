@@ -2,6 +2,9 @@
 
 A professional, enterprise-grade SaaS application built with Go (Gin), Supabase, HTMX, and Alpine.js. Features a powerful plugin architecture for easy extensibility.
 
+<img width="1870" height="806" alt="image" src="https://github.com/user-attachments/assets/417e180a-1172-467e-a338-9b919f7f1eae" />
+
+
 ## 🚀 Features
 
 - **🔐 Secure Authentication** - Built-in authentication with Supabase Auth, supporting OAuth, SSO, and MFA
